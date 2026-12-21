@@ -1,0 +1,15 @@
+[Unit]
+Description=Publish compact MagTag environmental feed
+After=network-online.target weewx.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+EnvironmentFile=-/etc/default/magtag-feed
+ExecStart=/usr/bin/python3 /opt/magtag-feed/magtag_feed.py $MAGTAG_FEED_ARGS
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/www/html/weewx/loopdata

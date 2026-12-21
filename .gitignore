@@ -1,0 +1,23 @@
+# Device credentials and local output
+settings.toml
+secrets.py
+.env
+boot_out.txt
+loop-data.txt
+magtag.json
+weewx.conf
+*.sdb
+*.sqlite*
+*.log
+*.tmp
+
+# Host tools and removable drive metadata
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+.Trash*
+.fseventsd/
+.metadata_never_index

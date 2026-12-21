@@ -1,0 +1,95 @@
+# Save a private copy as settings.toml at the root of CIRCUITPY.
+CIRCUITPY_WIFI_SSID = "YOUR_WIFI"
+CIRCUITPY_WIFI_PASSWORD = "YOUR_PASSWORD"
+
+# All settings below are optional. These are the built-in defaults:
+WEEWX_URL = "http://pi4.local/weewx/loopdata/loop-data.txt"
+WEEWX_REFRESH_SECONDS = 300
+WEEWX_REPORT_UNITS = "US"
+WEEWX_TIMEZONE = "US/Eastern"
+
+# Recharge warning below or at this measured voltage (millivolts).
+WEEWX_LOW_BATTERY_MV = 3600
+
+# Sleep between updates: deep (default), light, or auto (external light/battery deep).
+# Low-battery throttling overrides light with deep sleep.
+WEEWX_SLEEP_MODE = "deep"
+
+# Local HTTP DNS cache lifetime in seconds. 0 disables; maximum 86400.
+WEEWX_DNS_CACHE_SECONDS = 3600
+
+# Recover from hung active processing. 0 disables; effective range 30–512 seconds.
+WEEWX_WATCHDOG_SECONDS = 90
+# Temporarily fall back to deep sleep after a failed weather query.
+WEEWX_OFFLINE_DEEP_SLEEP = 1
+# Clean deep-sleep reboot after this many light wakes. 0 disables.
+WEEWX_LIGHT_SLEEP_MAX_CYCLES = 60
+
+# Enable (1) or disable (0) sleep wake using all four buttons.
+WEEWX_BUTTON_WAKE = 1
+
+# Overnight schedule (local time, 24-hour HH:MM).
+# Set start and end equal to disable the overnight schedule.
+WEEWX_NIGHT_START = "23:00"
+WEEWX_NIGHT_END = "08:00"
+WEEWX_NIGHT_REFRESH_SECONDS = 1800
+
+# Minimum sleep time when the battery is at or below the low threshold.
+WEEWX_LOW_BATTERY_REFRESH_SECONDS = 3600
+
+# Retry interval after failures during normal daytime operation.
+# Overnight and low-battery intervals still apply to failed requests.
+WEEWX_RETRY_SECONDS = 60
+
+# Power schedule: auto = USB host detection and voltage inference; external = explicitly assume
+# continuous power (wall charger); battery = always use battery cadence.
+WEEWX_POWER_MODE = "auto"
+WEEWX_EXTERNAL_REFRESH_SECONDS = 60
+WEEWX_EXTERNAL_NIGHT_REFRESH_SECONDS = 300
+
+
+# Optional voltage heuristic in automatic mode. Not a physical USB power sensor.
+# Three consecutive readings at or above 4150 mV within 40 mV enable fast refresh.
+# A reading below the release threshold or an invalid reading clears inference.
+WEEWX_VOLTAGE_POWER_DETECTION = 1
+WEEWX_EXTERNAL_DETECT_MV = 4150
+WEEWX_EXTERNAL_RELEASE_MV = 4100
+WEEWX_EXTERNAL_STABILITY_MV = 40
+WEEWX_EXTERNAL_DETECT_CYCLES = 3
+
+# Set both feed URLs to your server.
+# Compact MagTag-specific server feed (falls back to WEEWX_URL on failure).
+WEEWX_MAGTAG_FEED_ENABLED = 1
+WEEWX_MAGTAG_FEED_URL = "http://pi4.local/weewx/loopdata/magtag.json"
+WEEWX_FEED_MAX_AGE_SECONDS = 240
+WEEWX_STALE_SECONDS = 900
+
+# Repeated presses cycle within the chosen category; different button opens first page.
+# Optional "alerts" screen can be appended to A (configure NWS on the Pi).
+WEEWX_BUTTON_A_SCREENS = "current,atmosphere,air_quality,solar,air_compare,indoor,co2_graph,indoor_pm_graph"
+WEEWX_BUTTON_B_SCREENS = "daily,temp_graph,pressure_graph,monthly"
+WEEWX_BUTTON_C_SCREENS = "wind,wind_direction,wind_rose,wind_graph"
+WEEWX_BUTTON_D_SCREENS = "rain,rain_graph,rain_totals,stream_gauge"
+
+# Adaptive refresh can shorten the normal interval, but not low-battery sleep.
+WEEWX_ADAPTIVE_REFRESH = 1
+WEEWX_ADAPTIVE_NIGHT = 1
+WEEWX_ACTIVE_REFRESH_SECONDS = 120
+WEEWX_ALERT_REFRESH_SECONDS = 60
+WEEWX_ACTIVE_RAIN_RATE = "0.01"
+WEEWX_ACTIVE_GUST_MPH = "20"
+WEEWX_ACTIVE_TEMP_CHANGE_F = "5"
+WEEWX_ACTIVE_PRESSURE_DROP_INHG = "0.08"
+
+# Automatically rotate through the configured screens when externally powered.
+WEEWX_EXTERNAL_SLIDESHOW = 0
+
+# Fast manual navigation. 0 shows the progress screen and sleeps after one manual update.
+WEEWX_FAST_NAVIGATION = 1
+WEEWX_UPDATE_INDICATOR = "led"  # led, display, none
+WEEWX_BUTTON_LED_MAP = "3,2,1,0"  # Hardware LED indices for A/B/C/D
+WEEWX_MANUAL_CACHE_SECONDS = 120  # 0 forces a query for each navigation gesture
+WEEWX_NAVIGATION_WINDOW_SECONDS = 20  # 0 sleeps immediately after manual update
+WEEWX_FORCE_REFRESH_HOLD_MS = 1000
+WEEWX_SKIP_UNCHANGED_REFRESH = 1
+WEEWX_TIMING_LOG = 1  # Print per-stage startup and update timing to serial

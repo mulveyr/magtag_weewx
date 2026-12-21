@@ -1,0 +1,3 @@
+# Allen Creek example. Set the station ID and name together for other sites.
+# To select NWS alerts add --nws-zone NYZ003 after verifying your forecast zone.
+MAGTAG_FEED_ARGS="--site 04232050 --usgs-seconds 300"
